@@ -41,6 +41,24 @@ for icon in ("icon-180.png", "icon-192.png", "icon-512.png"):
     if not (ROOT / "icons" / icon).exists():
         errors.append(f"아이콘 없음: icons/{icon}")
 
+# 버전 번호: index.html의 CSS·JS 주소와 animals.js의 version이 모두 같아야 한다
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+local = re.findall(r'(?:href|src)="((?:css|js)/[^"]+)"', html)
+vers = set()
+for ref in local:
+    mm = re.search(r'\?v=([0-9A-Za-z_-]+)$', ref)
+    if not mm:
+        errors.append(f"버전 번호 없음: {ref}")
+    else:
+        vers.add(mm.group(1))
+jv = re.search(r'version:\s*"([^"]*)"', src)
+if jv:
+    vers.add(jv.group(1))
+else:
+    errors.append("animals.js에 version이 없음")
+if len(vers) > 1:
+    errors.append(f"버전 번호가 서로 다름: {sorted(vers)} → py -I tools/bump_version.py")
+
 node = shutil.which("node")
 if node:
     for js in sorted((ROOT / "js").glob("*.js")):

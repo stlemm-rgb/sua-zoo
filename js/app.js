@@ -3,7 +3,7 @@
   const { zones, animals, title } = window.ZOO;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const img = id => `images/${id}.webp`;
+  const img = id => `images/${id}.webp?v=${window.ZOO.version}`;
   const byId = id => animals.find(a => a.id === id);
   const shuffle = arr => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];

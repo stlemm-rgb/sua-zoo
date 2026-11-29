@@ -34,7 +34,7 @@ window.Sound = (function () {
     recorded[id] = false;
     for (const ext of ["m4a", "mp3", "wav"]) {
       try {
-        const r = await fetch(`sounds/${id}.${ext}`, { cache: "no-cache" });
+        const r = await fetch(`sounds/${id}.${ext}?v=${window.ZOO.version}`);
         if (!r.ok) continue;
         const data = await r.arrayBuffer();
         recorded[id] = await new Promise((ok, no) => ctx.decodeAudioData(data, ok, no));

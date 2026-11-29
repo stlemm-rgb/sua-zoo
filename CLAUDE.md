@@ -20,6 +20,8 @@
 
 ## 작업 규칙
 - 작업 단위가 끝나면 `py -I tools/check.py`를 돌려 `CHECK OK`를 확인하고 git 커밋한다. push(공개 반영)는 개발자에게 물은 뒤에 한다.
+- push 직전에는 `py -I tools/bump_version.py`로 버전 번호를 새로 매기고(CSS·JS 주소의 `?v=`와 `animals.js`의 version, 그림·소리 주소에도 쓰임) check 후 커밋한다. 아이패드가 옛 파일과 새 파일을 섞어 쓰지 않게 하려는 것이다.
+- 원격 저장소: `https://github.com/stlemm-rgb/sua-zoo` (공개), 사이트 `https://stlemm-rgb.github.io/sua-zoo/`. git 작성자 이름은 `forj`.
 - 화면을 바꾸면 아이패드 가로(1180×820, 1024×768) 크기로 확인한다. Playwright WebKit(사파리 엔진)으로 스크린숏을 찍을 수 있다. 윈도우판 WebKit에는 소리 기능이 없으므로 소리는 실제 아이패드에서 확인한다.
 - 글자는 짧고 쉬운 한글로 쓴다. 버튼은 크게 한다. 자음 카드는 파란색, 모음 카드는 빨간색으로 늘 같게 둔다.
 - 아이가 지은 동물 이름은 기기(localStorage)에만 저장된다. 사이트에 고정하고 싶으면 `animals.js`의 name을 바꾼다.
