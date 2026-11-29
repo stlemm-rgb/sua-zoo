@@ -1,0 +1,7 @@
+# 원본 사진은 공개하지 않는다 (아이 그림 원본, 위치 정보 포함)
+photos/
+# 그림 손질 확인용 임시 파일
+tools/_*
+__pycache__/
+.DS_Store
+Thumbs.db

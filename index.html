@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>수아 동물원</title>
+<meta name="description" content="수아가 그린 동물들이 사는 동물원">
+<!-- 홈 화면에 추가 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="수아 동물원">
+<meta name="theme-color" content="#8fdcff">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 시작: 첫 터치로 소리를 켠다 -->
+<section id="start" class="screen active">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <h1 class="title"></h1>
+  <div class="parade"></div>
+  <button id="enter" class="big-btn go">동물원 들어가기</button>
+</section>
+
+<!-- 지도 -->
+<section id="map" class="screen">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <header class="map-head"><h1 class="map-title"></h1></header>
+  <div class="map-grid"></div>
+</section>
+
+<!-- 구역 -->
+<section id="zone" class="screen">
+  <header class="bar">
+    <button class="back-btn" data-go="map">◀ 지도</button>
+    <h2 class="zone-title"></h2>
+  </header>
+  <div class="zone-animals"></div>
+</section>
+
+<!-- 퀴즈 -->
+<section id="quiz" class="screen">
+  <header class="bar">
+    <button class="back-btn" data-go="map">◀ 지도</button>
+    <h2>동물 찾기</h2>
+    <div class="stars"></div>
+  </header>
+  <button class="quiz-q"></button>
+  <div class="quiz-options"></div>
+</section>
+
+<!-- 글자 놀이터 -->
+<section id="letters" class="screen">
+  <header class="bar">
+    <button class="back-btn" data-go="map">◀ 지도</button>
+    <h2>글자 놀이터</h2>
+  </header>
+  <div class="letters-menu">
+    <button class="menu-card" data-play="free"><b>ㅅ + ㅏ = 사</b><span>글자 합치기</span></button>
+    <button class="menu-card" data-play="syl"><b>사 · 자</b><span>이름 퍼즐</span></button>
+    <button class="menu-card" data-play="jamo"><b>ㅅ ㅏ ㅈ ㅏ</b><span>조각 퍼즐</span></button>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <header class="bar">
+    <button class="back-btn" data-go="letters">◀ 놀이터</button>
+    <h2 class="play-title"></h2>
+    <button class="round-btn next-btn hidden" aria-label="다음">▶</button>
+  </header>
+  <div class="play-top"></div>
+  <div class="play-board"></div>
+</section>
+
+<!-- 이름 짓기 -->
+<section id="namer" class="screen">
+  <header class="bar">
+    <button class="back-btn namer-close">◀ 돌아가기</button>
+    <h2>새 이름 짓기</h2>
+    <button class="big-btn small reset-name">처음 이름</button>
+    <button class="big-btn go small save-name">이 이름으로 할래요!</button>
+  </header>
+  <div class="namer-main">
+    <div class="namer-side">
+      <img class="namer-img" alt="">
+      <button class="round-btn namer-read" aria-label="읽어 주기">🔊</button>
+    </div>
+    <div class="namer-board"></div>
+  </div>
+</section>
+
+<!-- 동물 카드 -->
+<div id="card" class="overlay hidden">
+  <div class="card-box">
+    <button class="close-x" aria-label="닫기">✕</button>
+    <img class="card-img" alt="">
+    <div class="card-text">
+      <div class="card-name"></div>
+      <div class="card-kind"></div>
+      <p class="card-desc"></p>
+      <div class="card-btns">
+        <button class="pill sound-btn">🔊 울음소리</button>
+        <button class="pill read-btn">📖 읽어 주기</button>
+        <button class="pill name-btn">✏️ 이름 짓기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<div id="rotate"><div>📱↻</div><p>아이패드를 옆으로 돌려 주세요</p></div>
+
+<script src="js/animals.js"></script>
+<script src="js/hangul.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/composer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

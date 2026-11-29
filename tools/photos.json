@@ -1,0 +1,11 @@
+{
+  "_설명": "원본 사진(photos/) 한 장에서 동물을 잘라내는 설정. 한 장에 동물이 여럿이면 같은 file을 여러 번 쓰고 crop(원본 기준 x,y,너비,높이 비율 0~1)으로 영역을 나눈다.",
+  "items": [
+    { "id": "lion",     "file": "KakaoTalk_20261129_161059895.jpg" },
+    { "id": "cat",      "file": "KakaoTalk_20261129_161059895_01.jpg" },
+    { "id": "tiger",    "file": "KakaoTalk_20261129_161059895_02.jpg" },
+    { "id": "bear",     "file": "KakaoTalk_20261129_161059895_03.jpg" },
+    { "id": "elephant", "file": "KakaoTalk_20261129_161059895_04.jpg" },
+    { "id": "flamingo", "file": "KakaoTalk_20261129_161059895_05.jpg" }
+  ]
+}
