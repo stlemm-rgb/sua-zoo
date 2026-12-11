@@ -20,6 +20,8 @@ window.Hangul = (function () {
 
   const isCons  = j => CHO.includes(j);
   const isVowel = j => JUNG.includes(j);
+  const UNDER_VOWEL = "ㅗㅛㅜㅠㅡ".split("");
+  const isUnderVowel = j => UNDER_VOWEL.includes(j);
   const canJong = j => j !== "" && JONG.includes(j);
   const combineJong = (a, b) => DOUBLE_JONG[a + b] || null;
   const splitJong = j => SPLIT_JONG[j] || null;
@@ -51,5 +53,5 @@ window.Hangul = (function () {
   const josa = (word, withJong, noJong) => word + (hasJong(word) ? withJong : noJong);
 
   return { CHO, JUNG, JONG, BASIC_CONS, BASIC_VOWEL, MORE_CONS, MORE_VOWEL,
-           isCons, isVowel, canJong, combineJong, splitJong, compose, decompose, jamoSound, hasJong, josa };
+           isCons, isVowel, isUnderVowel, canJong, combineJong, splitJong, compose, decompose, jamoSound, hasJong, josa };
 })();

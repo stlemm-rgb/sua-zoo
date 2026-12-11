@@ -187,13 +187,17 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 .slot .big.empty { color: #e8d8c4; }
 .slot .big.pop { animation: popIn .4s cubic-bezier(.3,1.6,.6,1); }
 .parts { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 0.8fr; gap: 1vmin; }
+.parts.under { flex: 1.15; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr 0.85fr; gap: .7vmin; }
 .zone { border-radius: 1.8vmin; display: flex; align-items: center; justify-content: center; font-size: 6vh; font-size: 17cqh;
   border: .5vmin dashed; touch-action: none; }
 .zone span { pointer-events: none; }
 .zone.cons  { border-color: var(--cons); background: var(--cons-l); color: var(--cons); }
 .zone.vowel { border-color: var(--vowel); background: var(--vowel-l); color: var(--vowel); }
 .zone.jong  { grid-column: span 2; font-size: 4.6vh; font-size: 13cqh; opacity: .85; }
+.parts.under .zone { font-size: 4.2vh; font-size: 11cqh; border-radius: 1.4vmin; }
+.parts.under .zone.jong { grid-column: auto; font-size: 3.6vh; font-size: 9.5cqh; }
 .zone:not(.filled) span { font-size: 2.6vh; font-size: max(7cqh, 13px); opacity: .7; }
+.parts.under .zone:not(.filled) span { font-size: 2.2vh; font-size: max(6cqh, 12px); }
 .zone.filled { border-style: solid; color: #fff; }
 .zone.cons.filled { background: var(--cons); }
 .zone.vowel.filled { background: var(--vowel); }

@@ -12,6 +12,7 @@ window.Reader = function (host, opts = {}) {
 
   let slots = Array.from({ length: count }, () => ({ cho: "", jung: "", jong: "" }));
   let active = 0;
+  let dragging = null;
   let showMoreVowels = false;
   let timers = [];
 
@@ -64,7 +65,7 @@ window.Reader = function (host, opts = {}) {
       el.dataset.i = i;
       el.innerHTML = `
         <button type="button" class="big ${preview(s) ? "" : "empty"}" aria-label="${done ? syllable(s) + " 다시 듣기" : (i + 1) + "번 칸"}">${preview(s) || (i + 1)}</button>
-        <div class="parts">
+        <div class="parts${H.isUnderVowel(s.jung) ? " under" : ""}">
           <div class="zone cons ${s.cho ? "filled" : ""}" data-i="${i}" data-part="cho"><span>${s.cho || "자음"}</span></div>
           <div class="zone vowel ${s.jung ? "filled" : ""}" data-i="${i}" data-part="jung"><span>${s.jung || "모음"}</span></div>
           <div class="zone cons jong ${s.jong ? "filled" : ""}" data-i="${i}" data-part="jong"><span>${s.jong || "받침"}</span></div>
@@ -316,6 +317,14 @@ window.Reader = function (host, opts = {}) {
     return list.map(j => `<button type="button" class="card ${kind}" data-j="${j}">${j}</button>`).join("");
   }
 
+  function updateUnderPreview() {
+    const previewUnder = H.isUnderVowel(dragging);
+    slots.forEach((s, i) => {
+      const p = slotsEl.children[i] && slotsEl.children[i].querySelector(".parts");
+      if (p) p.classList.toggle("under", H.isUnderVowel(s.jung) || (previewUnder && !s.jung));
+    });
+  }
+
   function renderTray() {
     trayEl.innerHTML = `
       <div class="tray-row">${cardsHTML(H.BASIC_CONS, "cons")}</div>
@@ -330,6 +339,8 @@ window.Reader = function (host, opts = {}) {
       Drag.attach(c, {
         target: ".reader .zone",
         onTap: () => tapCard(j),
+        onDragStart: () => { dragging = j; updateUnderPreview(); },
+        onDragEnd: () => { dragging = null; updateUnderPreview(); },
         onDrop: t => place(j, +t.dataset.i, t.dataset.part)
       });
     });

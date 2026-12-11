@@ -3,7 +3,7 @@
 //  - Composer    : 자음·모음 카드를 칸에 넣어 글자를 만드는 판 (이름 짓기, 글자 합치기, 조각 퍼즐)
 //  - SyllablePuzzle : 글자(사, 자) 카드를 순서대로 놓는 쉬운 퍼즐
 window.Drag = {
-  attach(el, { target, onTap, onDrop, onDropNowhere }) {
+  attach(el, { target, onTap, onDrop, onDropNowhere, onDragStart, onDragEnd }) {
     el.addEventListener("pointerdown", e => {
       if (e.button > 0 || Drag.active) return;
       e.preventDefault();
@@ -18,6 +18,7 @@ window.Drag = {
           ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
           document.body.appendChild(ghost);
           el.classList.add("dragging");
+          onDragStart && onDragStart();
         }
         if (!ghost) return;
         ghost.style.transform = `translate(${ev.clientX - r.width / 2}px, ${ev.clientY - r.height / 2}px) scale(1.15)`;
@@ -33,6 +34,7 @@ window.Drag = {
         Drag.active = false;
         if (ghost) {
           ghost.remove(); el.classList.remove("dragging");
+          onDragEnd && onDragEnd();
           if (over) { over.classList.remove("over"); onDrop && onDrop(over); }
           else onDropNowhere && onDropNowhere();
         } else if (ev.type === "pointerup") onTap && onTap();
@@ -49,6 +51,7 @@ window.Composer = function (host, opts = {}) {
   const max = opts.max || 4;
   let slots = [];
   let selected = null;            // 톡 눌러 고른 카드 글자
+  let dragging = null;            // 손으로 끌고 있는 카드 글자
   let showMore = false;
 
   function fromText(text) {
@@ -82,7 +85,7 @@ window.Composer = function (host, opts = {}) {
       el.className = "slot" + (done ? " done" : "");
       el.innerHTML = `
         <div class="big ${preview(s) ? "" : "empty"}">${preview(s) || "?"}</div>
-        <div class="parts">
+        <div class="parts${H.isUnderVowel(s.jung) ? " under" : ""}">
           <div class="zone cons ${s.cho ? "filled" : ""}" data-i="${i}" data-part="cho"><span>${s.cho || "자음"}</span></div>
           <div class="zone vowel ${s.jung ? "filled" : ""}" data-i="${i}" data-part="jung"><span>${s.jung || "모음"}</span></div>
           <div class="zone cons jong ${s.jong ? "filled" : ""}" data-i="${i}" data-part="jong"><span>${s.jong || "받침"}</span></div>
@@ -130,6 +133,8 @@ window.Composer = function (host, opts = {}) {
           if (selected) Sound.say(H.jamoSound(j) || "");
           markTargets();
         },
+        onDragStart: () => { dragging = j; markTargets(); },
+        onDragEnd: () => { dragging = null; markTargets(); },
         onDrop: t => place(j, +t.dataset.i, t.dataset.part)
       });
     });
@@ -137,12 +142,17 @@ window.Composer = function (host, opts = {}) {
     if (mb) mb.addEventListener("click", () => { showMore = !showMore; renderTray(); });
   }
 
-  // 고른 카드가 들어갈 수 있는 칸을 반짝이게
+  // 고른 카드가 들어갈 수 있는 칸을 반짝이게 + 아래 모음(ㅗㅛㅜㅠㅡ)이면 모음 칸을 아래로 미리 배치
   function markTargets() {
     slotsEl.querySelectorAll(".zone").forEach(z => {
       const p = z.dataset.part;
       const ok = selected && (p === "jung" ? H.isVowel(selected) : (p === "jong" ? H.canJong(selected) : H.isCons(selected)));
       z.classList.toggle("target", !!ok);
+    });
+    const previewUnder = H.isUnderVowel(dragging || selected);
+    slots.forEach((s, i) => {
+      const p = slotsEl.children[i] && slotsEl.children[i].querySelector(".parts");
+      if (p) p.classList.toggle("under", H.isUnderVowel(s.jung) || (previewUnder && !s.jung));
     });
   }
 
