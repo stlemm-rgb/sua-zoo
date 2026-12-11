@@ -24,7 +24,9 @@
 
   // ---------- 화면 이동 ----------
   let current = "start";
+  let reader = null;
   function go(id) {
+    if (reader) reader.stop();
     $$(".screen").forEach(s => s.classList.toggle("active", s.id === id));
     current = id;
     if (window.speechSynthesis) speechSynthesis.cancel();
@@ -70,11 +72,14 @@
       <button class="zone-tile special" data-special="quiz" style="--c:#c9b3ff;--d:#7b4fe0">
         <div class="tile-icon">❓</div><span class="tile-name">동물 찾기</span></button>
       <button class="zone-tile special" data-special="letters" style="--c:#ffc58a;--d:#f07b1a">
-        <div class="tile-icon">가</div><span class="tile-name">글자 놀이터</span></button>`;
+        <div class="tile-icon">가</div><span class="tile-name">글자 놀이터</span></button>
+      <button class="zone-tile special" data-special="reader" style="--c:#8de6c5;--d:#1fa87a">
+        <div class="tile-icon">📖</div><span class="tile-name">책 읽기</span></button>`;
     $$(".zone-tile", grid).forEach(t => t.addEventListener("click", () => {
       Sound.fx("pop");
       if (t.dataset.zone) openZone(t.dataset.zone);
       else if (t.dataset.special === "quiz") startQuiz();
+      else if (t.dataset.special === "reader") openReader();
       else { go("letters"); Sound.say("글자 놀이터예요. 무엇을 할까요?"); }
     }));
   }
@@ -266,4 +271,17 @@
     }
     setTimeout(() => Sound.say(a.name), 300);
   }
+
+  // ---------- 책 읽기 ----------
+  function openReader() {
+    if (!reader) {
+      reader = Reader($("#reader .reader-board"), { count: 4, allowDoubleJong: false });
+    }
+    go("reader");
+    Sound.say("모르는 글자를 눌러서 만들어 보세요.");
+  }
+  $("#reader .reader-read").addEventListener("click", () => reader && reader.readAll());
+  $("#reader .reader-slow").addEventListener("click", () => reader && reader.readSlow());
+  $("#reader .reader-back").addEventListener("click", () => reader && reader.backspace());
+  $("#reader .reader-clear").addEventListener("click", () => reader && reader.clearAll());
 })();

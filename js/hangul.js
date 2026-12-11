@@ -10,9 +10,19 @@ window.Hangul = (function () {
   const MORE_CONS   = "ㄲㄸㅃㅆㅉ".split("");
   const MORE_VOWEL  = "ㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ".split("");
 
+  // 겹받침(받침 두 개 합치기) — 나중에 켤 수 있게 규칙만 미리 넣어 둔다
+  const DOUBLE_JONG = {
+    "ㄱㅅ": "ㄳ", "ㄴㅈ": "ㄵ", "ㄴㅎ": "ㄶ",
+    "ㄹㄱ": "ㄺ", "ㄹㅁ": "ㄻ", "ㄹㅂ": "ㄼ", "ㄹㅅ": "ㄽ", "ㄹㅌ": "ㄾ", "ㄹㅍ": "ㄿ", "ㄹㅎ": "ㅀ",
+    "ㅂㅅ": "ㅄ"
+  };
+  const SPLIT_JONG = Object.fromEntries(Object.entries(DOUBLE_JONG).map(([k, v]) => [v, [...k]]));
+
   const isCons  = j => CHO.includes(j);
   const isVowel = j => JUNG.includes(j);
   const canJong = j => j !== "" && JONG.includes(j);
+  const combineJong = (a, b) => DOUBLE_JONG[a + b] || null;
+  const splitJong = j => SPLIT_JONG[j] || null;
 
   function compose(cho, jung, jong = "") {
     const a = CHO.indexOf(cho), b = JUNG.indexOf(jung), c = JONG.indexOf(jong || "");
@@ -41,5 +51,5 @@ window.Hangul = (function () {
   const josa = (word, withJong, noJong) => word + (hasJong(word) ? withJong : noJong);
 
   return { CHO, JUNG, JONG, BASIC_CONS, BASIC_VOWEL, MORE_CONS, MORE_VOWEL,
-           isCons, isVowel, canJong, compose, decompose, jamoSound, hasJong, josa };
+           isCons, isVowel, canJong, combineJong, splitJong, compose, decompose, jamoSound, hasJong, josa };
 })();

@@ -86,11 +86,12 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 .map-head { text-align: center; padding-top: 2vmin; z-index: 1; }
 .map-title { font-size: 8vmin; font-weight: normal; color: #fff; text-shadow: 0 .8vmin 0 #ff7aa8; }
 .map-grid {
-  flex: 1; display: grid; gap: 2.4vmin; padding: 2vmin 4vmin 4vmin; z-index: 1;
-  grid-template-columns: repeat(4, 1fr); grid-template-rows: 1.25fr 1fr;
+  flex: 1; display: grid; gap: 2vmin; padding: 2vmin 3vmin 3.5vmin; z-index: 1;
+  grid-template-columns: repeat(10, 1fr); grid-template-rows: 1.25fr 1fr;
 }
-.map-grid .zone-tile:nth-child(1) { grid-column: span 2; }
-.map-grid .zone-tile:nth-child(2) { grid-column: span 2; }
+.map-grid .zone-tile { grid-column: span 2; }
+.map-grid .zone-tile:nth-child(1) { grid-column: span 5; }
+.map-grid .zone-tile:nth-child(2) { grid-column: span 5; }
 .zone-tile {
   position: relative; border-radius: 6vmin 4vmin 7vmin 5vmin; background: var(--c);
   box-shadow: 0 1.2vmin 0 var(--d), inset 0 0 0 1vmin rgba(255,255,255,.45);
@@ -103,7 +104,9 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 .tile-animals img { height: 85%; max-height: 24vmin; max-width: 45%; object-fit: contain;
   filter: drop-shadow(0 .6vmin .4vmin rgba(0,0,0,.25)); }
 .tile-icon { flex: 1; display: flex; align-items: center; font-size: 13vmin; color: #fff; text-shadow: 0 .8vmin 0 var(--d); }
-.tile-name { font-size: min(5vmin, 3.4vw); white-space: nowrap; background: #fff; padding: .8vmin 3.4vmin; border-radius: 99px; box-shadow: var(--shadow); }
+.tile-name { font-size: min(4.2vmin, 2.3vw); white-space: nowrap; background: #fff; padding: .7vmin 2vmin; border-radius: 99px; box-shadow: var(--shadow); }
+.map-grid .zone-tile:nth-child(1) .tile-name,
+.map-grid .zone-tile:nth-child(2) .tile-name { font-size: min(5vmin, 3.4vw); padding: .8vmin 3.4vmin; }
 
 /* ---------- 구역 ---------- */
 #zone { background: linear-gradient(#bfeaff 0 45%, var(--c) 45% 100%); }
@@ -225,6 +228,27 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 .sp-cards { display: flex; gap: 3vmin; }
 .card.syl { width: 17vmin; height: 17vmin; font-size: 11vmin; border-radius: 3vmin; background: #b98cff; box-shadow: 0 .9vmin 0 #7b4fe0; }
 .card.syl.used { visibility: hidden; }
+
+/* ---------- 책 읽기 ---------- */
+#reader { background: linear-gradient(#d8f8ec, #b5eed9); }
+#reader .bar { flex-wrap: nowrap; }
+#reader .bar h2 { color: #167c5a; text-shadow: 0 .5vmin 0 #fff; flex: 0 0 auto; margin-right: auto; }
+.reader-actions { display: flex; align-items: center; gap: 1.4vmin; flex-wrap: nowrap; }
+#reader .bar .big-btn.small { font-size: min(3.4vmin, 2.3vw); padding: 1.6vmin 2.8vmin; white-space: nowrap; }
+.reader-board { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 3vmin 2.4vmin; }
+.reader { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.8vmin; }
+.reader-slots { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2.4vmin; }
+.reader-slot { height: min(100%, 28vw); aspect-ratio: 0.74; box-shadow: 0 .8vmin 0 #6cc9a8; transition: transform .15s ease, box-shadow .15s ease; }
+.reader-slot.active { box-shadow: 0 0 0 .8vmin #ffd84d, 0 .8vmin 0 #e0a800; }
+.reader-slot.done.active { box-shadow: 0 0 0 .8vmin #ffd84d, 0 .8vmin 0 var(--go); }
+.reader-slot.speaking { transform: scale(1.06); box-shadow: 0 0 0 1vmin var(--go), 0 1vmin 0 var(--go-d); background: #f2fff0; }
+.reader-slot .big { width: 100%; border-radius: 2vmin; }
+.reader-slot .big:not(.empty):active { transform: scale(.94); }
+.reader-slot .big.empty { font-size: 16cqh; color: #c7dfd5; }
+.reader-tray { gap: 1.2vmin; padding: 1.4vmin 2vmin; }
+.reader-tray .card { width: min(7.8vmin, 5.8vw); height: min(7.8vmin, 5.8vw); font-size: min(5.4vmin, 4vw); }
+.reader-tray .card.double { box-shadow: 0 .6vmin 0 #1b4ea3, inset 0 0 0 .35vmin rgba(255,255,255,.45); }
+.reader-tray .more-btn { font-size: min(3.2vmin, 2.2vw); padding: .8vmin 2.4vmin; }
 
 /* ---------- 축하 꽃가루 ---------- */
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
