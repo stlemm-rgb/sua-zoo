@@ -239,6 +239,14 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 #reader .bar h2 { color: #167c5a; text-shadow: 0 .5vmin 0 #fff; flex: 0 0 auto; margin-right: auto; }
 .reader-actions { display: flex; align-items: center; gap: 1.4vmin; flex-wrap: nowrap; }
 #reader .bar .big-btn.small { font-size: min(3.4vmin, 2.3vw); padding: 1.6vmin 2.8vmin; white-space: nowrap; }
+.reader-eraser { display: inline-flex; align-items: center; gap: 1vmin; touch-action: none; }
+.reader-eraser.dragging { opacity: .35; }
+.eraser-ico { width: min(5.4vmin, 3.8vw); height: auto; display: block; pointer-events: none; }
+.eraser-ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 84px;
+  filter: drop-shadow(0 1.4vmin 1.2vmin rgba(0,0,0,.28)); }
+.eraser-ghost .eraser-ico { width: 100%; height: auto; }
+.reader-slot.erased { animation: erasePop .25s ease; }
+@keyframes erasePop { 50% { transform: scale(.93); background: #fff5f8; } }
 .reader-board { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 3vmin 2.4vmin; }
 .reader { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.8vmin; }
 .reader-slots { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2.4vmin; }

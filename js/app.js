@@ -276,12 +276,12 @@
   function openReader() {
     if (!reader) {
       reader = Reader($("#reader .reader-board"), { count: 4, allowDoubleJong: false });
+      reader.attachEraser($("#reader .reader-eraser"));
     }
     go("reader");
     Sound.say("모르는 글자를 눌러서 만들어 보세요.");
   }
   $("#reader .reader-read").addEventListener("click", () => reader && reader.readAll());
   $("#reader .reader-slow").addEventListener("click", () => reader && reader.readSlow());
-  $("#reader .reader-back").addEventListener("click", () => reader && reader.backspace());
   $("#reader .reader-clear").addEventListener("click", () => reader && reader.clearAll());
 })();

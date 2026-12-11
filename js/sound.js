@@ -163,6 +163,15 @@ window.Sound = (function () {
   const FX = {
     pop()   { tone(660, 0, 0.12); tone(990, 0.05, 0.1); },
     snap()  { tone(520, 0, 0.08, "triangle"); tone(780, 0.06, 0.12, "triangle"); },
+    erase() {
+      const t = now(), n = ctx.createBufferSource();
+      n.buffer = noiseBuffer(0.14);
+      const bp = filt("bandpass", 1400, 1.2), g = ctx.createGain();
+      env(g, t, 0.015, 0.32, 0.04, 0.08);
+      n.connect(bp).connect(g).connect(master);
+      n.start(t); n.stop(t + 0.15);
+      tone(520, 0, 0.08, "sine", 0.16);
+    },
     wrong() { tone(220, 0, 0.18, "triangle", 0.25); tone(180, 0.15, 0.22, "triangle", 0.25); },
     yay()   { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, "triangle", 0.3)); },
     tada()  { [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3, "square", 0.12)); }

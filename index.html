@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612111146">
+<link rel="stylesheet" href="css/style.css?v=202612111152">
 </head>
 <body>
 
@@ -105,7 +105,14 @@
     <div class="reader-actions">
       <button class="big-btn go small reader-read">🔊 다 읽기</button>
       <button class="big-btn small reader-slow">🐢 한 글자씩</button>
-      <button class="big-btn small reader-back">⌫ 지우기</button>
+      <button class="big-btn small reader-eraser" aria-label="지우개: 끌어서 글자 지우기">
+        <svg class="eraser-ico" viewBox="0 0 40 28" aria-hidden="true">
+          <rect x="2" y="4" width="36" height="20" rx="6" fill="#ff9eb5" stroke="#d95f7c" stroke-width="2.5"/>
+          <path d="M18 4h14a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H18V4z" fill="#5da9ff" stroke="#2563c4" stroke-width="2.5"/>
+          <line x1="18" y1="4" x2="18" y2="24" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+        <span>지우개</span>
+      </button>
       <button class="big-btn small reader-clear">🧹 다 지우기</button>
     </div>
   </header>
@@ -133,11 +140,11 @@
 <div id="confetti"></div>
 <div id="rotate"><div>📱↻</div><p>아이패드를 옆으로 돌려 주세요</p></div>
 
-<script src="js/animals.js?v=202612111146"></script>
-<script src="js/hangul.js?v=202612111146"></script>
-<script src="js/sound.js?v=202612111146"></script>
-<script src="js/composer.js?v=202612111146"></script>
-<script src="js/reader.js?v=202612111146"></script>
-<script src="js/app.js?v=202612111146"></script>
+<script src="js/animals.js?v=202612111152"></script>
+<script src="js/hangul.js?v=202612111152"></script>
+<script src="js/sound.js?v=202612111152"></script>
+<script src="js/composer.js?v=202612111152"></script>
+<script src="js/reader.js?v=202612111152"></script>
+<script src="js/app.js?v=202612111152"></script>
 </body>
 </html>

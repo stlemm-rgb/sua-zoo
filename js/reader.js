@@ -352,8 +352,89 @@ window.Reader = function (host, opts = {}) {
     });
   }
 
+  function erasePart(i, part) {
+    if (!slots[i] || !slots[i][part]) return false;
+    stopReading();
+    slots[i][part] = "";
+    active = i;
+    Sound.fx("erase");
+    renderSlots();
+    const s = slotsEl.children[i];
+    if (s) { s.classList.remove("erased"); void s.offsetWidth; s.classList.add("erased"); }
+    return true;
+  }
+
+  function eraseSlot(i) {
+    if (!slots[i] || isEmpty(slots[i])) return false;
+    stopReading();
+    slots[i] = { cho: "", jung: "", jong: "" };
+    active = i;
+    Sound.fx("erase");
+    renderSlots();
+    const s = slotsEl.children[i];
+    if (s) { s.classList.remove("erased"); void s.offsetWidth; s.classList.add("erased"); }
+    return true;
+  }
+
+  // 지우개 버튼을 끌어서 글자나 조각 위를 문지르면 지워지고, 톡 누르면 한 칸 지우기
+  function attachEraser(btn) {
+    if (!btn) return;
+    btn.addEventListener("pointerdown", e => {
+      if (e.button > 0 || Drag.active) return;
+      e.preventDefault();
+      Drag.active = true;
+      const id = e.pointerId, sx = e.clientX, sy = e.clientY;
+      let ghost = null;
+
+      const eraseAt = (x, y) => {
+        const hit = document.elementFromPoint(x, y);
+        if (!hit) return;
+        const zone = hit.closest(".reader .zone.filled");
+        if (zone) { erasePart(+zone.dataset.i, zone.dataset.part); return; }
+        const big = hit.closest(".reader .reader-slot .big");
+        if (big) {
+          const slotEl = big.closest(".reader-slot");
+          if (slotEl) eraseSlot(+slotEl.dataset.i);
+        }
+      };
+
+      const move = ev => {
+        if (ev.pointerId !== id) return;
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) {
+          ghost = document.createElement("div");
+          ghost.className = "eraser-ghost";
+          const ico = btn.querySelector(".eraser-ico");
+          ghost.innerHTML = ico ? ico.outerHTML : "🧽";
+          document.body.appendChild(ghost);
+          btn.classList.add("dragging");
+        }
+        if (!ghost) return;
+        ghost.style.transform = `translate(${ev.clientX - 42}px, ${ev.clientY - 30}px) rotate(-20deg) scale(1.25)`;
+        eraseAt(ev.clientX, ev.clientY);
+      };
+
+      const end = ev => {
+        if (ev.pointerId !== id) return;
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+        Drag.active = false;
+        if (ghost) {
+          ghost.remove();
+          btn.classList.remove("dragging");
+        } else if (ev.type === "pointerup") {
+          backspace();
+        }
+      };
+
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+    });
+  }
+
   renderSlots();
   renderTray();
 
-  return { text, readAll, readSlow, backspace, clearAll, stop: stopReading };
+  return { text, readAll, readSlow, backspace, clearAll, erasePart, eraseSlot, attachEraser, stop: stopReading };
 };

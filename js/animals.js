@@ -6,7 +6,7 @@
 //  voice  : 녹음 파일이 없을 때 쓰는 합성 울음소리 종류 (sound.js의 VOICES)
 window.ZOO = {
   title: "수아 동물원",
-  version: "202612111146",   // 올릴 때 tools/bump_version.py가 바꾼다 (그림·소리를 새로 받게 하는 번호)
+  version: "202612111152",   // 올릴 때 tools/bump_version.py가 바꾼다 (그림·소리를 새로 받게 하는 번호)
 
   zones: [
     { id: "field",  name: "넓은 들판", color: "#ffd84d", deep: "#f2a900" },
